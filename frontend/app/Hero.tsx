@@ -8,6 +8,7 @@ import {
   Layers,
   BrainCircuit,
   Sparkles,
+  Phone,
 } from "lucide-react";
 import d from "../../shared/profile.json";
 export const icons = [Server, Layers, BrainCircuit];
@@ -36,10 +37,9 @@ export function Social({ long = false }) {
                 <path d="M16 2 4 14q-2 2 0 4l3 3q1 1 3 1h5l4-4M8 10l3-3q3-2 5 0l3 3m-8 5h11" />
               </svg>,
               <Mail key="m" size={21} />,
-            ][i]
+            ][i] ?? (key === "Phone" ? <Phone key="p" size={21} /> : null)
           }
-          {i === 4 && "☎"}
-          {long && (i === 3 ? url.slice(7) : i === 4 ? url.slice(4) : key)}
+          {long && (key === "Email" ? url.slice(7) : key === "Phone" ? url.slice(4) : key)}
         </a>
       ))}
     </div>

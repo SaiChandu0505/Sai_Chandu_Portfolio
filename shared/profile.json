@@ -1,6 +1,6 @@
 {
 "profile":{"name":"Sai Chandu Kaligatla","title":"Senior Software Engineer","location":"Hyderabad, Telangana, India","summary":"I started my engineering journey building scalable backend systems, expanded into full-stack application development, and am now exploring Agentic AI to build intelligent solutions and improve the way software is engineered."},
-"contact":{"LinkedIn":"https://www.linkedin.com/in/saichandukaligatla","GitHub":"https://github.com/SaiChandu0505","LeetCode":"https://leetcode.com/u/thisischandusai/","Email":"mailto:chandusai.k97@gmail.com"},
+"contact":{"LinkedIn":"https://www.linkedin.com/in/saichandukaligatla","GitHub":"https://github.com/SaiChandu0505","LeetCode":"https://leetcode.com/u/thisischandusai/","Email":"mailto:chandusai.k97@gmail.com","Phone":"tel:+918125634383"},
 "resume":"/resume.pdf",
 "journey":[
 {"title":"Backend Engineering","summary":"I built Java and Spring Boot microservices for telecom, using Kafka to connect services and JUnit to check their behavior.","tags":"Java, Spring Boot, Kafka"},
