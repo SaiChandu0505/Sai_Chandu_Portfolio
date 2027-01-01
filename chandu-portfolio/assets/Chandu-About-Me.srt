@@ -1,0 +1,73 @@
+1
+00:00:00,530 --> 00:00:02,650
+Hi, I’m Sai Chandu Kaligatla,
+
+2
+00:00:02,700 --> 00:00:05,800
+a senior software engineer
+based in Hyderabad,
+
+3
+00:00:06,550 --> 00:00:10,220
+with nearly five years of experience
+in Java full-stack development.
+
+4
+00:00:10,850 --> 00:00:13,900
+I started my career at TCS in 2022
+
+5
+00:00:13,900 --> 00:00:16,100
+as a Java backend developer,
+
+6
+00:00:16,760 --> 00:00:19,380
+working in the telecom domain
+with Spring Boot,
+
+7
+00:00:19,380 --> 00:00:22,080
+microservices, and Apache Kafka.
+
+8
+00:00:22,800 --> 00:00:24,950
+Later, I joined Ascendion,
+
+9
+00:00:24,950 --> 00:00:29,420
+where I expanded into
+full-stack development,
+
+10
+00:00:29,470 --> 00:00:33,580
+working with React and gaining
+hands-on experience with AWS.
+
+11
+00:00:34,600 --> 00:00:37,650
+More recently, I’ve been exploring
+agentic AI,
+
+12
+00:00:37,650 --> 00:00:40,680
+building AI agents, custom MCP servers,
+
+13
+00:00:40,680 --> 00:00:43,160
+and intelligent automation tools.
+
+14
+00:00:43,920 --> 00:00:45,550
+Curious about my work?
+
+15
+00:00:45,800 --> 00:00:47,590
+Explore my projects
+
+16
+00:00:47,590 --> 00:00:50,360
+or ask Chandu AI about my journey.
+
+17
+00:00:51,000 --> 00:00:53,360
+Thank you for visiting my portfolio!

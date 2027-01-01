@@ -1,0 +1,70 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: owner
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Run setup.sh}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Run setup.sh}
+      AI_PASSWORD: ${AI_PASSWORD:?Run setup.sh}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./infrastructure/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U owner -d portfolio"]
+      interval: 5s
+      retries: 20
+    mem_limit: 768m
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/portfolio?currentSchema=portfolio
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      CONTACT_KEY: ${CONTACT_KEY:?Run setup.sh}
+      RETENTION_DAYS: ${RETENTION_DAYS:-90}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","bash","-c","exec 3<>/dev/tcp/localhost/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 15s
+      start_period: 60s
+    mem_limit: 900m
+  ai:
+    build: {context: ., dockerfile: ai-service/Dockerfile}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      AI_DATABASE_URL: postgresql://ai:${AI_PASSWORD}@db/portfolio
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      LLM_MODEL: ${LLM_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-none}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      AI_DAILY_REQUEST_LIMIT: ${AI_DAILY_REQUEST_LIMIT:-0}
+      AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-100}
+      TOP_K: ${TOP_K:-3}
+      AI_PER_MINUTE: ${AI_PER_MINUTE:-60}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ai/status')"]
+      interval: 15s
+      start_period: 45s
+    mem_limit: 768m
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      AI_URL: http://ai:8000
+      API_URL: http://api:8080
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+volumes:
+  data:

@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: Chandu.dev public API
+  version: 1.0.0
+paths:
+  /api/v1/profile:
+    get:
+      summary: profile
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+  /api/v1/projects:
+    get:
+      summary: projects
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/projects/{slug}:
+    get:
+      summary: projects/{slug}
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - ecommerce-microservices
+          - authfy
+          - ai-portfolio
+  /api/v1/experience:
+    get:
+      summary: experience
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/education:
+    get:
+      summary: education
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+  /api/v1/skills:
+    get:
+      summary: skills
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/achievements:
+    get:
+      summary: achievements
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/github:
+    get:
+      summary: github
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/ai/status:
+    get:
+      summary: ai/status
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+  /api/v1/ai/suggestions:
+    get:
+      summary: ai/suggestions
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        default:
+          description: Request failed or service unavailable
+  /api/v1/ai/tools/{name}:
+    get:
+      summary: ai/tools/{name}
+      responses:
+        '200':
+          description: Public result
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - get_resume_link
+          - get_public_contact_information
+          - get_education
+          - get_achievements
+          - get_project_details
+          - get_projects
+          - get_career_journey
+          - get_technical_skills
+          - get_professional_experience
+          - get_professional_profile
+  /api/v1/contact:
+    post:
+      summary: contact
+      responses:
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Request failed or service unavailable
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - email
+              - subject
+              - message
+              properties:
+                name:
+                  type: string
+                  maxLength: 80
+                email:
+                  type: string
+                  maxLength: 180
+                subject:
+                  type: string
+                  maxLength: 120
+                message:
+                  type: string
+                  maxLength: 2000
+                website:
+                  type: string
+                  maxLength: 0
+  /api/v1/ai/chat:
+    post:
+      summary: ai/chat
+      responses:
+        '200':
+          description: Public result
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        default:
+          description: Request failed or service unavailable
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - question
+              properties:
+                question:
+                  type: string
+                  maxLength: 400
