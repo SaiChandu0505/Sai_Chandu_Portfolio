@@ -1,0 +1,33 @@
+{
+  "duration": 54,
+  "starts": [0, 10.48, 22.38, 34.08, 43.4, 50.6],
+  "cues": [
+    [0.53, 2.65, "Hi, I’m Sai Chandu Kaligatla,"],
+    [2.7, 5.8, "a senior software engineer", "based in Hyderabad,"],
+    [
+      6.55,
+      10.22,
+      "with nearly five years of experience",
+      "in Java full-stack development."
+    ],
+    [10.85, 13.9, "I started my career at TCS in 2022"],
+    [13.9, 16.1, "as a Java backend developer,"],
+    [16.76, 19.38, "working in the telecom domain", "with Spring Boot,"],
+    [19.38, 22.08, "microservices, and Apache Kafka."],
+    [22.8, 24.95, "Later, I joined Ascendion,"],
+    [24.95, 29.42, "where I expanded into", "full-stack development,"],
+    [
+      29.47,
+      33.58,
+      "working with React and gaining",
+      "hands-on experience with AWS."
+    ],
+    [34.6, 37.65, "More recently, I’ve been exploring", "agentic AI,"],
+    [37.65, 40.68, "building AI agents, custom MCP servers,"],
+    [40.68, 43.16, "and intelligent automation tools."],
+    [43.92, 45.55, "Curious about my work?"],
+    [45.8, 47.59, "Explore my projects"],
+    [47.59, 50.36, "or ask Chandu AI about my journey."],
+    [51.0, 53.36, "Thank you for visiting my portfolio!"]
+  ]
+}

@@ -6,3 +6,20 @@
 **/__pycache__
 **/test-results
 *.tsbuildinfo
+
+# IDE configuration
+**/.idea/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+**/node_modules/
+**/.next/
+**/target/
+**/__pycache__/
+**/.pytest_cache/
+**/test-results/
+**/tsbuildinfo

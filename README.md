@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Chandu.dev
 
 Sai Chandu Kaligatla’s portfolio follows his progression from Java backend engineering through React development to experiments with agentic AI. The site includes the original portrait, an interactive career timeline, three engineering case studies, a searchable public profile, the AI Lab, recognition, education, a print view and an encrypted contact inbox.
@@ -76,3 +77,6 @@ The home page contains all major sections. Direct routes include /about, /experi
 - [Complete file index](docs/files.txt)
 
 The site uses Chandu.dev as a brand. It makes no domain ownership or job availability claim.
+=======
+# Sai_Chandu_Portfolio
+>>>>>>> bcef63eae1db2a6951f36e8103c1a47460645237
