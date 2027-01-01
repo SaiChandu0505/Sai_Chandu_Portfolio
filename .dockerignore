@@ -1,0 +1,10 @@
+.env
+**/node_modules
+**/.next
+**/target
+**/.pytest_cache
+**/__pycache__
+**/test-results
+*.tsbuildinfo
+.git
+docs/screenshots
